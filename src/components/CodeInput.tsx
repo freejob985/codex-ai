@@ -351,35 +351,33 @@ export const CodeInput: React.FC<CodeInputProps> = ({ mode, codes, onCodesChange
               onDragLeave={() => setDragActive(null)}
               onDrop={(e) => handleDrop(e, index)}
             >
-              <div style={{ fontSize: `${codeFontSize}px` }}>
-                <CodeMirror
-                  value={code}
-                  onChange={(value) => handleCodeChange(index, value)}
-                  theme={theme === 'dark' ? oneDark : githubLight}
-                  extensions={getLanguageExtension(code)}
-                  placeholder={`اكتب أو الصق الكود هنا...\nأو اسحب وأفلت ملف الكود`}
-                  basicSetup={{
-                    lineNumbers: true,
-                    foldGutter: true,
-                    dropCursor: false,
-                    allowMultipleSelections: false,
-                    indentOnInput: true,
-                    bracketMatching: true,
-                    closeBrackets: true,
-                    autocompletion: true,
-                    highlightSelectionMatches: false,
-                    searchKeymap: true,
-                  }}
-                  style={{
-                    fontSize: 'inherit',
-                    minHeight: '300px',
-                    direction: 'ltr',
-                    fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
-                    lineHeight: '1.5',
-                    padding: '1rem'
-                  }}
-                />
-              </div>
+              <CodeMirror
+                value={code}
+                onChange={(value) => handleCodeChange(index, value)}
+                theme={theme === 'dark' ? oneDark : githubLight}
+                extensions={getLanguageExtension(code)}
+                placeholder={`اكتب أو الصق الكود هنا...\nأو اسحب وأفلت ملف الكود`}
+                basicSetup={{
+                  lineNumbers: true,
+                  foldGutter: true,
+                  dropCursor: false,
+                  allowMultipleSelections: false,
+                  indentOnInput: true,
+                  bracketMatching: true,
+                  closeBrackets: true,
+                  autocompletion: true,
+                  highlightSelectionMatches: false,
+                  searchKeymap: true,
+                }}
+                style={{
+                  fontSize: `${codeFontSize}px !important`,
+                  minHeight: '300px',
+                  direction: 'ltr',
+                  fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
+                  lineHeight: '1.5',
+                  padding: '1rem'
+                }}
+              />
               
               {dragActive === index && (
                 <div className={`absolute inset-0 flex items-center justify-center rounded-xl z-10 ${

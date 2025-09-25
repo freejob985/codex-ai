@@ -360,24 +360,22 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                       >
                         <Maximize2 className="w-4 h-4" />
                       </button>
-                      <div style={{ fontSize: `${codeFontSize}px` }}>
-                        <SyntaxHighlighter
-                          style={vscDarkPlus}
-                          language={match[1]}
-                          PreTag="div"
-                          className="rounded-lg"
-                          customStyle={{ 
-                            fontSize: 'inherit',
-                            lineHeight: '1.5',
-                            fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
-                            minHeight: '100px',
-                            padding: '1rem'
-                          }}
-                          {...props}
-                        >
-                          {codeContent}
-                        </SyntaxHighlighter>
-                      </div>
+                      <SyntaxHighlighter
+                        style={vscDarkPlus}
+                        language={match[1]}
+                        PreTag="div"
+                        className="rounded-lg syntax-highlighter"
+                        customStyle={{ 
+                          fontSize: `${codeFontSize}px !important`,
+                          lineHeight: '1.5',
+                          fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
+                          minHeight: '100px',
+                          padding: '1rem'
+                        }}
+                        {...props}
+                      >
+                        {codeContent}
+                      </SyntaxHighlighter>
                     </div>
                   ) : (
                     <code 
@@ -494,24 +492,22 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                 code({ inline, className, children, ...props }: any) {
                   const match = /language-(\w+)/.exec(className || '');
                   return !inline && match ? (
-                    <div style={{ fontSize: `${codeFontSize + 2}px` }}>
-                      <SyntaxHighlighter
-                        style={vscDarkPlus}
-                        language={match[1]}
-                        PreTag="div"
-                        className="rounded-lg"
-                        customStyle={{ 
-                          fontSize: 'inherit',
-                          lineHeight: '1.5',
-                          fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
-                          minHeight: '100px',
-                          padding: '1rem'
-                        }}
-                        {...props}
-                      >
-                        {String(children).replace(/\n$/, '')}
-                      </SyntaxHighlighter>
-                    </div>
+                    <SyntaxHighlighter
+                      style={vscDarkPlus}
+                      language={match[1]}
+                      PreTag="div"
+                      className="rounded-lg syntax-highlighter"
+                      customStyle={{ 
+                        fontSize: `${codeFontSize + 2}px !important`,
+                        lineHeight: '1.5',
+                        fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
+                        minHeight: '100px',
+                        padding: '1rem'
+                      }}
+                      {...props}
+                    >
+                      {String(children).replace(/\n$/, '')}
+                    </SyntaxHighlighter>
                   ) : (
                     <code 
                       className={`px-2 py-1 rounded transition-colors duration-300 ${
@@ -555,24 +551,22 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
             </ReactMarkdown>
           </div>
         ) : (
-          <div style={{ fontSize: `${codeFontSize + 4}px`, height: '100%' }}>
-            <SyntaxHighlighter
-              style={vscDarkPlus}
-              language="javascript"
-              PreTag="div"
-              className="rounded-lg h-full"
-              customStyle={{ 
-                height: '100%', 
-                margin: 0, 
-                fontSize: 'inherit',
-                lineHeight: '1.5',
-                fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
-                padding: '1rem'
-              }}
-            >
-              {fullscreenContent?.content || ''}
-            </SyntaxHighlighter>
-          </div>
+          <SyntaxHighlighter
+            style={vscDarkPlus}
+            language="javascript"
+            PreTag="div"
+            className="rounded-lg h-full syntax-highlighter"
+            customStyle={{ 
+              height: '100%', 
+              margin: 0, 
+              fontSize: `${codeFontSize + 4}px !important`,
+              lineHeight: '1.5',
+              fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
+              padding: '1rem'
+            }}
+          >
+            {fullscreenContent?.content || ''}
+          </SyntaxHighlighter>
         )}
       </FullscreenModal>
     </div>

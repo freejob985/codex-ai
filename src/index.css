@@ -164,3 +164,21 @@
 .animate-shimmer {
   animation: shimmer 2s infinite;
 }
+
+/* Force font size for SyntaxHighlighter */
+pre[class*="language-"] {
+  font-size: inherit !important;
+}
+
+code[class*="language-"] {
+  font-size: inherit !important;
+}
+
+/* Override SyntaxHighlighter styles */
+.syntax-highlighter {
+  font-size: inherit !important;
+}
+
+.syntax-highlighter * {
+  font-size: inherit !important;
+}
