@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
@@ -8,7 +8,6 @@ import { Copy, Download, FileText, Maximize2, Settings, MessageSquare, ZoomIn, Z
 import Swal from 'sweetalert2';
 import { TextControls } from './TextControls';
 import { FullscreenModal } from './FullscreenModal';
-import { useState } from 'react';
 import { ANALYSIS_PROMPT, COMPARISON_PROMPT } from '../constants/prompts';
 import { useTheme } from './ThemeProvider';
 
@@ -33,6 +32,11 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
   const [headingSize, setHeadingSize] = useState(20);
   const [lineHeight, setLineHeight] = useState(1.6);
   const [codeFontSize, setCodeFontSize] = useState(14);
+  
+  // Force re-render when codeFontSize changes
+  useEffect(() => {
+    console.log('Code font size changed to:', codeFontSize);
+  }, [codeFontSize]);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fullscreenContent, setFullscreenContent] = useState<{ type: 'result' | 'code', content: string } | null>(null);
 
@@ -179,6 +183,10 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                   const newSize = Math.max(10, codeFontSize - 1);
                   setCodeFontSize(newSize);
                   console.log('Code font size decreased to:', newSize);
+                  // Force re-render
+                  setTimeout(() => {
+                    console.log('Current code font size:', codeFontSize);
+                  }, 100);
                 }}
                 className={`p-3 rounded-lg transition-colors ${
                   theme === 'dark' 
@@ -191,7 +199,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
               </button>
               <span className={`px-4 py-2 text-lg font-bold min-w-[5rem] text-center transition-colors duration-300 ${
                 theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
-              }`}>
+              }`} style={{ fontSize: `${codeFontSize}px` }}>
                 {codeFontSize}px
               </span>
               <button
@@ -199,6 +207,10 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                   const newSize = Math.min(24, codeFontSize + 1);
                   setCodeFontSize(newSize);
                   console.log('Code font size increased to:', newSize);
+                  // Force re-render
+                  setTimeout(() => {
+                    console.log('Current code font size:', codeFontSize);
+                  }, 100);
                 }}
                 className={`p-3 rounded-lg transition-colors ${
                   theme === 'dark' 
@@ -213,6 +225,10 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                 onClick={() => {
                   setCodeFontSize(14);
                   console.log('Code font size reset to:', 14);
+                  // Force re-render
+                  setTimeout(() => {
+                    console.log('Current code font size:', codeFontSize);
+                  }, 100);
                 }}
                 className={`p-3 rounded-lg transition-colors ${
                   theme === 'dark' 
@@ -344,21 +360,24 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                       >
                         <Maximize2 className="w-4 h-4" />
                       </button>
-                      <SyntaxHighlighter
-                        style={vscDarkPlus}
-                        language={match[1]}
-                        PreTag="div"
-                        className="rounded-lg"
-                        customStyle={{ 
-                          fontSize: `${codeFontSize}px !important`,
-                          lineHeight: '1.5',
-                          fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
-                          minHeight: '100px'
-                        }}
-                        {...props}
-                      >
-                        {codeContent}
-                      </SyntaxHighlighter>
+                      <div style={{ fontSize: `${codeFontSize}px` }}>
+                        <SyntaxHighlighter
+                          style={vscDarkPlus}
+                          language={match[1]}
+                          PreTag="div"
+                          className="rounded-lg"
+                          customStyle={{ 
+                            fontSize: 'inherit',
+                            lineHeight: '1.5',
+                            fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
+                            minHeight: '100px',
+                            padding: '1rem'
+                          }}
+                          {...props}
+                        >
+                          {codeContent}
+                        </SyntaxHighlighter>
+                      </div>
                     </div>
                   ) : (
                     <code 
@@ -475,21 +494,24 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                 code({ inline, className, children, ...props }: any) {
                   const match = /language-(\w+)/.exec(className || '');
                   return !inline && match ? (
-                    <SyntaxHighlighter
-                      style={vscDarkPlus}
-                      language={match[1]}
-                      PreTag="div"
-                      className="rounded-lg"
-                      customStyle={{ 
-                        fontSize: `${codeFontSize + 2}px !important`,
-                        lineHeight: '1.5',
-                        fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
-                        minHeight: '100px'
-                      }}
-                      {...props}
-                    >
-                      {String(children).replace(/\n$/, '')}
-                    </SyntaxHighlighter>
+                    <div style={{ fontSize: `${codeFontSize + 2}px` }}>
+                      <SyntaxHighlighter
+                        style={vscDarkPlus}
+                        language={match[1]}
+                        PreTag="div"
+                        className="rounded-lg"
+                        customStyle={{ 
+                          fontSize: 'inherit',
+                          lineHeight: '1.5',
+                          fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
+                          minHeight: '100px',
+                          padding: '1rem'
+                        }}
+                        {...props}
+                      >
+                        {String(children).replace(/\n$/, '')}
+                      </SyntaxHighlighter>
+                    </div>
                   ) : (
                     <code 
                       className={`px-2 py-1 rounded transition-colors duration-300 ${
@@ -533,21 +555,24 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
             </ReactMarkdown>
           </div>
         ) : (
-          <SyntaxHighlighter
-            style={vscDarkPlus}
-            language="javascript"
-            PreTag="div"
-            className="rounded-lg h-full"
-            customStyle={{ 
-              height: '100%', 
-              margin: 0, 
-              fontSize: `${codeFontSize + 4}px !important`,
-              lineHeight: '1.5',
-              fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace'
-            }}
-          >
-            {fullscreenContent?.content || ''}
-          </SyntaxHighlighter>
+          <div style={{ fontSize: `${codeFontSize + 4}px`, height: '100%' }}>
+            <SyntaxHighlighter
+              style={vscDarkPlus}
+              language="javascript"
+              PreTag="div"
+              className="rounded-lg h-full"
+              customStyle={{ 
+                height: '100%', 
+                margin: 0, 
+                fontSize: 'inherit',
+                lineHeight: '1.5',
+                fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
+                padding: '1rem'
+              }}
+            >
+              {fullscreenContent?.content || ''}
+            </SyntaxHighlighter>
+          </div>
         )}
       </FullscreenModal>
     </div>

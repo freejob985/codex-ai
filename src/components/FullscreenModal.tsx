@@ -71,27 +71,32 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
           <div className="flex items-center space-x-2">
             {/* Code Font Size Controls */}
             {showCodeFontControls && onCodeFontSizeChange && (
-              <div className={`flex items-center space-x-1 rounded-lg p-1 transition-colors duration-300 border ${
+              <div className={`flex items-center space-x-2 rounded-lg p-3 transition-colors duration-300 border-2 ${
                 theme === 'dark' 
                   ? 'bg-gray-700 border-gray-600' 
                   : 'bg-gray-200 border-gray-300'
               }`}>
+                <span className={`text-sm font-medium ${
+                  theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
+                }`}>
+                  خط الكود:
+                </span>
                 <button
                   onClick={() => {
                     const newSize = Math.max(10, codeFontSize - 1);
                     onCodeFontSizeChange(newSize);
                     console.log('Fullscreen code font size decreased to:', newSize);
                   }}
-                  className={`p-2 rounded transition-colors ${
+                  className={`p-3 rounded-lg transition-colors ${
                     theme === 'dark' 
                       ? 'hover:bg-gray-600 text-gray-300' 
                       : 'hover:bg-gray-300 text-gray-700'
                   }`}
                   title="تصغير خط الكود"
                 >
-                  <ZoomOut className="w-4 h-4" />
+                  <ZoomOut className="w-5 h-5" />
                 </button>
-                <span className={`px-3 py-1 text-sm font-medium min-w-[4rem] text-center transition-colors duration-300 ${
+                <span className={`px-4 py-2 text-lg font-bold min-w-[5rem] text-center transition-colors duration-300 ${
                   theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
                 }`}>
                   {codeFontSize}px
@@ -102,28 +107,28 @@ export const FullscreenModal: React.FC<FullscreenModalProps> = ({
                     onCodeFontSizeChange(newSize);
                     console.log('Fullscreen code font size increased to:', newSize);
                   }}
-                  className={`p-2 rounded transition-colors ${
+                  className={`p-3 rounded-lg transition-colors ${
                     theme === 'dark' 
                       ? 'hover:bg-gray-600 text-gray-300' 
                       : 'hover:bg-gray-300 text-gray-700'
                   }`}
                   title="تكبير خط الكود"
                 >
-                  <ZoomIn className="w-4 h-4" />
+                  <ZoomIn className="w-5 h-5" />
                 </button>
                 <button
                   onClick={() => {
                     onCodeFontSizeChange(14);
                     console.log('Fullscreen code font size reset to:', 14);
                   }}
-                  className={`p-2 rounded transition-colors ${
+                  className={`p-3 rounded-lg transition-colors ${
                     theme === 'dark' 
                       ? 'hover:bg-gray-600 text-gray-300' 
                       : 'hover:bg-gray-300 text-gray-700'
                   }`}
                   title="إعادة تعيين خط الكود"
                 >
-                  <RotateCcw className="w-3 h-3" />
+                  <RotateCcw className="w-4 h-4" />
                 </button>
               </div>
             )}
