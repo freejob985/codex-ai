@@ -685,66 +685,96 @@ ${code}
         <div
           className={`p-6 border-t transition-colors duration-300 ${
             theme === "dark"
-              ? "border-gray-700 bg-gray-800/50"
-              : "border-gray-200 bg-gray-50/50"
+              ? "border-gray-700 bg-gradient-to-r from-gray-800/80 to-gray-900/80 backdrop-blur-sm"
+              : "border-gray-200 bg-gradient-to-r from-gray-50/80 to-blue-50/80 backdrop-blur-sm"
           }`}
         >
-          <div className="flex items-end space-x-4">
+          <div className="flex items-start space-x-6 message-input-area">
             <div className="flex-1">
               <label
-                className={`block text-sm font-medium mb-2 ${
+                className={`block text-sm font-medium mb-3 ${
                   theme === "dark" ? "text-gray-300" : "text-gray-700"
                 }`}
                 style={{ fontFamily: "Cairo, Tajawal, sans-serif" }}
               >
                 اكتب سؤالك هنا
               </label>
-              <textarea
-                value={inputMessage}
-                onChange={(e) => setInputMessage(e.target.value)}
-                onKeyDown={handleKeyPress}
-                placeholder="مثال: ما هي وظيفة هذا الكود؟ كيف يمكن تحسينه؟ هل يوجد أخطاء؟"
-                className={`w-full resize-none rounded-2xl p-4 border-2 transition-all duration-300 focus:outline-none focus:ring-4 shadow-sm ${
-                  theme === "dark"
-                    ? "bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500/20 focus:bg-gray-600"
-                    : "bg-white border-gray-300 text-gray-800 placeholder-gray-500 focus:border-blue-500 focus:ring-blue-500/20 focus:bg-blue-50/30"
-                }`}
-                style={{
-                  fontFamily: "Cairo, Tajawal, sans-serif",
-                  direction: "rtl",
-                  textAlign: "right",
-                  fontSize: "15px",
-                  lineHeight: "1.5",
-                }}
-                rows={3}
-                disabled={isLoading}
-              />
+              <div className="relative message-input-container">
+                <textarea
+                  value={inputMessage}
+                  onChange={(e) => setInputMessage(e.target.value)}
+                  onKeyDown={handleKeyPress}
+                  placeholder="مثال: ما هي وظيفة هذا الكود؟ كيف يمكن تحسينه؟ هل يوجد أخطاء؟"
+                  className={`w-full resize-none rounded-2xl p-5 border-2 transition-all duration-300 focus:outline-none focus:ring-4 shadow-lg enhanced-textarea ${
+                    theme === "dark"
+                      ? "bg-gray-800/90 border-gray-600 text-white placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500/20 focus:bg-gray-700/90 backdrop-blur-sm"
+                      : "bg-white/90 border-gray-300 text-gray-800 placeholder-gray-500 focus:border-blue-500 focus:ring-blue-500/20 focus:bg-blue-50/50 backdrop-blur-sm"
+                  }`}
+                  style={{
+                    fontFamily: "Cairo, Tajawal, sans-serif",
+                    direction: "rtl",
+                    textAlign: "right",
+                    fontSize: "15px",
+                    lineHeight: "1.6",
+                    minHeight: "120px",
+                  }}
+                  rows={3}
+                  disabled={isLoading}
+                />
+                {/* Decorative border effect */}
+                <div className={`absolute inset-0 rounded-2xl pointer-events-none transition-all duration-300 ${
+                  inputMessage.trim() 
+                    ? theme === "dark" 
+                      ? "ring-2 ring-blue-500/30" 
+                      : "ring-2 ring-blue-500/30"
+                    : ""
+                }`}></div>
+              </div>
               <div
-                className={`flex items-center justify-between mt-2 text-xs ${
+                className={`flex items-center justify-between mt-3 text-xs ${
                   theme === "dark" ? "text-gray-400" : "text-gray-500"
                 }`}
               >
-                <span style={{ fontFamily: "Cairo, Tajawal, sans-serif" }}>
+                <span 
+                  className={`px-2 py-1 rounded-full transition-colors character-counter ${
+                    theme === "dark" 
+                      ? "bg-gray-700 text-gray-300" 
+                      : "bg-gray-100 text-gray-600"
+                  }`}
+                  style={{ fontFamily: "Cairo, Tajawal, sans-serif" }}
+                >
                   {inputMessage.length} حرف
                 </span>
-                <span style={{ fontFamily: "Cairo, Tajawal, sans-serif" }}>
+                <span 
+                  className={`px-3 py-1 rounded-full text-xs instruction-text ${
+                    theme === "dark" 
+                      ? "bg-blue-900/30 text-blue-300" 
+                      : "bg-blue-100 text-blue-600"
+                  }`}
+                  style={{ fontFamily: "Cairo, Tajawal, sans-serif" }}
+                >
                   اضغط Enter للإرسال، Shift+Enter لسطر جديد
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-col space-y-2">
+            <div className="flex flex-col space-y-4 pt-8 button-container">
               <button
                 onClick={handleSendMessage}
                 disabled={!inputMessage.trim() || isLoading}
-                className={`p-4 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 ${
+                className={`p-5 rounded-2xl transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:scale-110 active:scale-95 send-button ${
                   !inputMessage.trim() || isLoading
                     ? theme === "dark"
                       ? "bg-gray-700 text-gray-500 cursor-not-allowed shadow-none transform-none"
                       : "bg-gray-200 text-gray-400 cursor-not-allowed shadow-none transform-none"
-                    : "bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700"
+                    : "bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 text-white hover:from-blue-700 hover:via-purple-700 hover:to-blue-800 shadow-blue-500/25 hover:shadow-blue-500/40"
                 }`}
                 title={isLoading ? "جاري الإرسال..." : "إرسال الرسالة"}
+                style={{ 
+                  fontFamily: "Cairo, Tajawal, sans-serif",
+                  minWidth: "60px",
+                  minHeight: "60px"
+                }}
               >
                 {isLoading ? (
                   <Loader2 className="w-6 h-6 animate-spin" />
@@ -756,10 +786,10 @@ ${code}
               {inputMessage.trim() && (
                 <button
                   onClick={() => setInputMessage("")}
-                  className={`p-2 rounded-xl transition-colors text-xs ${
+                  className={`p-3 rounded-xl transition-all duration-300 text-xs font-medium hover:scale-105 active:scale-95 clear-button ${
                     theme === "dark"
-                      ? "bg-gray-700 text-gray-400 hover:bg-gray-600"
-                      : "bg-gray-200 text-gray-600 hover:bg-gray-300"
+                      ? "bg-gray-700 text-gray-400 hover:bg-red-600 hover:text-white shadow-lg hover:shadow-red-500/25"
+                      : "bg-gray-200 text-gray-600 hover:bg-red-500 hover:text-white shadow-lg hover:shadow-red-500/25"
                   }`}
                   title="مسح النص"
                   style={{ fontFamily: "Cairo, Tajawal, sans-serif" }}

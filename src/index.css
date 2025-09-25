@@ -182,3 +182,178 @@ code[class*="language-"] {
 .syntax-highlighter * {
   font-size: inherit !important;
 }
+
+/* Enhanced Message Input Styles */
+.message-input-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.message-input-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.message-input-container:focus-within::before {
+  opacity: 1;
+}
+
+/* Enhanced Send Button Styles */
+.send-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.send-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.send-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.send-button:active::before {
+  width: 200px;
+  height: 200px;
+}
+
+/* Enhanced Textarea Styles */
+.enhanced-textarea {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.enhanced-textarea:focus {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 51, 234, 0.1) 100%);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark theme enhancements */
+.dark .enhanced-textarea {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .enhanced-textarea:focus {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(147, 51, 234, 0.2) 100%);
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Character counter animation */
+.character-counter {
+  transition: all 0.3s ease;
+}
+
+.character-counter:hover {
+  transform: scale(1.05);
+}
+
+/* Instruction text styling */
+.instruction-text {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 51, 234, 0.1) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  transition: all 0.3s ease;
+}
+
+.instruction-text:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(147, 51, 234, 0.15) 100%);
+  border-color: rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Clear button enhancement */
+.clear-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.clear-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.clear-button:hover::before {
+  width: 200px;
+  height: 200px;
+}
+
+/* Smooth transitions for all interactive elements */
+.message-input-container * {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced focus states */
+.message-input-container:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.dark .message-input-container:focus-within {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Enhanced spacing for message input area */
+.message-input-area {
+  gap: 1.5rem; /* 24px spacing between textarea and buttons */
+}
+
+.message-input-area .flex-1 {
+  margin-right: 1.5rem;
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+  .message-input-area {
+    gap: 1rem; /* 16px on mobile */
+  }
+  
+  .message-input-area .flex-1 {
+    margin-right: 1rem;
+  }
+}
+
+/* Enhanced button container spacing */
+.button-container {
+  padding-top: 2rem; /* 32px top padding */
+  gap: 1rem; /* 16px between buttons */
+}
+
+/* Smooth spacing transitions */
+.message-input-area {
+  transition: gap 0.3s ease;
+}
+
+.button-container {
+  transition: padding-top 0.3s ease, gap 0.3s ease;
+}
