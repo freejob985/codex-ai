@@ -1,6 +1,7 @@
 import React from 'react';
-import { Type, Minus, Plus, AlignLeft } from 'lucide-react';
+import { Type, Minus, Plus, Save } from 'lucide-react';
 import { useTheme } from './ThemeProvider';
+import Swal from 'sweetalert2';
 
 interface TextControlsProps {
   fontSize: number;
@@ -163,21 +164,45 @@ export const TextControls: React.FC<TextControlsProps> = ({
         </div>
       </div>
 
-      {/* Reset Button */}
-      <button
-        onClick={() => {
-          onFontSizeChange(16);
-          onHeadingSizeChange(20);
-          onLineHeightChange(1.6);
-        }}
-        className={`w-full py-2 px-4 rounded-lg text-sm font-medium transition-colors duration-300 ${
-          theme === 'dark' 
-            ? 'bg-gray-700 hover:bg-gray-600 text-gray-300' 
-            : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
-        }`}
-      >
-        إعادة تعيين
-      </button>
+      {/* Action Buttons */}
+      <div className="flex space-x-3">
+        <button
+          onClick={() => {
+            onFontSizeChange(16);
+            onHeadingSizeChange(20);
+            onLineHeightChange(1.6);
+          }}
+          className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-colors duration-300 ${
+            theme === 'dark' 
+              ? 'bg-gray-700 hover:bg-gray-600 text-gray-300' 
+              : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+          }`}
+        >
+          إعادة تعيين
+        </button>
+        <button
+          onClick={() => {
+            // Settings are automatically saved via useEffect in parent component
+            Swal.fire({
+              title: 'تم الحفظ!',
+              text: 'تم حفظ إعدادات النص بنجاح في قاعدة البيانات المحلية',
+              icon: 'success',
+              timer: 2000,
+              showConfirmButton: false,
+              position: 'top-end',
+              toast: true
+            });
+          }}
+          className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium flex items-center justify-center space-x-2 transition-colors duration-300 ${
+            theme === 'dark' 
+              ? 'bg-blue-700 hover:bg-blue-600 text-white' 
+              : 'bg-blue-600 hover:bg-blue-700 text-white'
+          }`}
+        >
+          <Save className="w-4 h-4" />
+          <span>حفظ الإعدادات</span>
+        </button>
+      </div>
     </div>
   );
 };

@@ -1,6 +1,7 @@
-import React from 'react';
-import { Type, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { ZoomIn, ZoomOut, RotateCcw, Save } from 'lucide-react';
 import { useTheme } from './ThemeProvider';
+import Swal from 'sweetalert2';
 
 interface CodeFontControlsProps {
   fontSize: number;
@@ -14,6 +15,11 @@ export const CodeFontControls: React.FC<CodeFontControlsProps> = ({
   className = ''
 }) => {
   const { theme } = useTheme();
+
+  // Save to localStorage whenever fontSize changes
+  useEffect(() => {
+    localStorage.setItem('codeFontSize', fontSize.toString());
+  }, [fontSize]);
 
   return (
     <div className={`flex items-center space-x-2 rounded-lg p-3 border-2 ${
@@ -30,19 +36,18 @@ export const CodeFontControls: React.FC<CodeFontControlsProps> = ({
         onClick={() => {
           const newSize = Math.max(10, fontSize - 1);
           onFontSizeChange(newSize);
-          console.log('Code font size decreased to:', newSize);
         }}
-        className={`p-3 rounded-lg transition-colors ${
+        className={`p-2 rounded-lg transition-colors ${
           theme === 'dark' 
             ? 'hover:bg-gray-600 text-gray-300' 
             : 'hover:bg-gray-300 text-gray-700'
         }`}
         title="تصغير الخط"
       >
-        <ZoomOut className="w-5 h-5" />
+        <ZoomOut className="w-4 h-4" />
       </button>
       
-      <span className={`px-4 py-2 text-lg font-bold min-w-[5rem] text-center ${
+      <span className={`px-3 py-1 text-sm font-bold min-w-[4rem] text-center ${
         theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
       }`}>
         {fontSize}px
@@ -52,24 +57,20 @@ export const CodeFontControls: React.FC<CodeFontControlsProps> = ({
         onClick={() => {
           const newSize = Math.min(24, fontSize + 1);
           onFontSizeChange(newSize);
-          console.log('Code font size increased to:', newSize);
         }}
-        className={`p-3 rounded-lg transition-colors ${
+        className={`p-2 rounded-lg transition-colors ${
           theme === 'dark' 
             ? 'hover:bg-gray-600 text-gray-300' 
             : 'hover:bg-gray-300 text-gray-700'
         }`}
         title="تكبير الخط"
       >
-        <ZoomIn className="w-5 h-5" />
+        <ZoomIn className="w-4 h-4" />
       </button>
       
       <button
-        onClick={() => {
-          onFontSizeChange(14);
-          console.log('Code font size reset to:', 14);
-        }}
-        className={`p-3 rounded-lg transition-colors ${
+        onClick={() => onFontSizeChange(14)}
+        className={`p-2 rounded-lg transition-colors ${
           theme === 'dark' 
             ? 'hover:bg-gray-600 text-gray-300' 
             : 'hover:bg-gray-300 text-gray-700'
@@ -77,6 +78,28 @@ export const CodeFontControls: React.FC<CodeFontControlsProps> = ({
         title="إعادة تعيين"
       >
         <RotateCcw className="w-4 h-4" />
+      </button>
+      
+      <button
+        onClick={() => {
+          Swal.fire({
+            title: 'تم الحفظ!',
+            text: 'تم حفظ حجم خط الكود بنجاح',
+            icon: 'success',
+            timer: 2000,
+            showConfirmButton: false,
+            position: 'top-end',
+            toast: true
+          });
+        }}
+        className={`p-2 rounded-lg transition-colors ${
+          theme === 'dark' 
+            ? 'bg-blue-700 hover:bg-blue-600 text-white' 
+            : 'bg-blue-600 hover:bg-blue-700 text-white'
+        }`}
+        title="حفظ الإعدادات"
+      >
+        <Save className="w-4 h-4" />
       </button>
     </div>
   );

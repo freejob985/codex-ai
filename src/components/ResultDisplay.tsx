@@ -28,14 +28,43 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
 }) => {
   const { theme } = useTheme();
   const [showTextControls, setShowTextControls] = useState(false);
-  const [fontSize, setFontSize] = useState(16);
-  const [headingSize, setHeadingSize] = useState(20);
-  const [lineHeight, setLineHeight] = useState(1.6);
-  const [codeFontSize, setCodeFontSize] = useState(14);
   
-  // Force re-render when codeFontSize changes
+  // Load settings from localStorage with defaults
+  const [fontSize, setFontSize] = useState(() => {
+    const saved = localStorage.getItem('textSettings_fontSize');
+    return saved ? parseInt(saved) : 16;
+  });
+  
+  const [headingSize, setHeadingSize] = useState(() => {
+    const saved = localStorage.getItem('textSettings_headingSize');
+    return saved ? parseInt(saved) : 20;
+  });
+  
+  const [lineHeight, setLineHeight] = useState(() => {
+    const saved = localStorage.getItem('textSettings_lineHeight');
+    return saved ? parseFloat(saved) : 1.6;
+  });
+  
+  const [codeFontSize, setCodeFontSize] = useState(() => {
+    const saved = localStorage.getItem('textSettings_codeFontSize');
+    return saved ? parseInt(saved) : 14;
+  });
+
+  // Save settings to localStorage whenever they change
   useEffect(() => {
-    console.log('Code font size changed to:', codeFontSize);
+    localStorage.setItem('textSettings_fontSize', fontSize.toString());
+  }, [fontSize]);
+
+  useEffect(() => {
+    localStorage.setItem('textSettings_headingSize', headingSize.toString());
+  }, [headingSize]);
+
+  useEffect(() => {
+    localStorage.setItem('textSettings_lineHeight', lineHeight.toString());
+  }, [lineHeight]);
+
+  useEffect(() => {
+    localStorage.setItem('textSettings_codeFontSize', codeFontSize.toString());
   }, [codeFontSize]);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fullscreenContent, setFullscreenContent] = useState<{ type: 'result' | 'code', content: string } | null>(null);
@@ -182,55 +211,38 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                 onClick={() => {
                   const newSize = Math.max(10, codeFontSize - 1);
                   setCodeFontSize(newSize);
-                  console.log('Code font size decreased to:', newSize);
-                  // Force re-render
-                  setTimeout(() => {
-                    console.log('Current code font size:', codeFontSize);
-                  }, 100);
                 }}
-                className={`p-3 rounded-lg transition-colors ${
+                className={`p-2 rounded-lg transition-colors ${
                   theme === 'dark' 
                     ? 'hover:bg-gray-600 text-gray-300' 
                     : 'hover:bg-gray-300 text-gray-700'
                 }`}
                 title="تصغير خط الكود"
               >
-                <ZoomOut className="w-5 h-5" />
+                <ZoomOut className="w-4 h-4" />
               </button>
-              <span className={`px-4 py-2 text-lg font-bold min-w-[5rem] text-center transition-colors duration-300 ${
+              <span className={`px-3 py-1 text-sm font-bold min-w-[4rem] text-center transition-colors duration-300 ${
                 theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
-              }`} style={{ fontSize: `${codeFontSize}px` }}>
+              }`}>
                 {codeFontSize}px
               </span>
               <button
                 onClick={() => {
                   const newSize = Math.min(24, codeFontSize + 1);
                   setCodeFontSize(newSize);
-                  console.log('Code font size increased to:', newSize);
-                  // Force re-render
-                  setTimeout(() => {
-                    console.log('Current code font size:', codeFontSize);
-                  }, 100);
                 }}
-                className={`p-3 rounded-lg transition-colors ${
+                className={`p-2 rounded-lg transition-colors ${
                   theme === 'dark' 
                     ? 'hover:bg-gray-600 text-gray-300' 
                     : 'hover:bg-gray-300 text-gray-700'
                 }`}
                 title="تكبير خط الكود"
               >
-                <ZoomIn className="w-5 h-5" />
+                <ZoomIn className="w-4 h-4" />
               </button>
               <button
-                onClick={() => {
-                  setCodeFontSize(14);
-                  console.log('Code font size reset to:', 14);
-                  // Force re-render
-                  setTimeout(() => {
-                    console.log('Current code font size:', codeFontSize);
-                  }, 100);
-                }}
-                className={`p-3 rounded-lg transition-colors ${
+                onClick={() => setCodeFontSize(14)}
+                className={`p-2 rounded-lg transition-colors ${
                   theme === 'dark' 
                     ? 'hover:bg-gray-600 text-gray-300' 
                     : 'hover:bg-gray-300 text-gray-700'

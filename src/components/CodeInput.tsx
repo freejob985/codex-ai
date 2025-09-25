@@ -111,7 +111,10 @@ console.log(sumArray(numbers)); // 15`
 export const CodeInput: React.FC<CodeInputProps> = ({ mode, codes, onCodesChange }) => {
   const { theme } = useTheme();
   const [dragActive, setDragActive] = useState<number | null>(null);
-  const [codeFontSize, setCodeFontSize] = useState(14);
+  const [codeFontSize, setCodeFontSize] = useState(() => {
+    const saved = localStorage.getItem('codeFontSize');
+    return saved ? parseInt(saved) : 14;
+  });
 
   const handleCodeChange = (index: number, value: string) => {
     const newCodes = [...codes];
