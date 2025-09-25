@@ -370,9 +370,10 @@ export const CodeInput: React.FC<CodeInputProps> = ({ mode, codes, onCodesChange
                   searchKeymap: true,
                 }}
                 style={{
-                  fontSize: `${codeFontSize}px`,
+                  fontSize: `${codeFontSize}px !important`,
                   minHeight: '300px',
-                  direction: 'ltr'
+                  direction: 'ltr',
+                  fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace'
                 }}
               />
               

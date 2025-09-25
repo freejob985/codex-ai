@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -9,6 +10,7 @@ import { TextControls } from './TextControls';
 import { FullscreenModal } from './FullscreenModal';
 import { useState } from 'react';
 import { ANALYSIS_PROMPT, COMPARISON_PROMPT } from '../constants/prompts';
+import { useTheme } from './ThemeProvider';
 
 interface ResultDisplayProps {
   result: string;
@@ -25,6 +27,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
   codes = [],
   onReset 
 }) => {
+  const { theme } = useTheme();
   const [showTextControls, setShowTextControls] = useState(false);
   const [fontSize, setFontSize] = useState(16);
   const [headingSize, setHeadingSize] = useState(20);
@@ -127,59 +130,110 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-white rounded-2xl p-6 shadow-lg border">
+      <div className={`rounded-2xl p-6 shadow-lg border transition-colors duration-300 ${
+        theme === 'dark' 
+          ? 'bg-gray-800 border-gray-700' 
+          : 'bg-white border-gray-200'
+      }`}>
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-2">
+            <h2 className={`text-2xl font-bold mb-2 transition-colors duration-300 ${
+              theme === 'dark' ? 'text-white' : 'text-gray-800'
+            }`}>
               {mode === 'analysis' ? 'نتيجة تحليل الكود' : 'نتيجة مقارنة الأكواد'}
             </h2>
             <div className="flex items-center space-x-3">
               <span className={`px-3 py-1 rounded-full text-sm font-medium ${
                 provider === 'gemini' 
-                  ? 'bg-purple-100 text-purple-700' 
-                  : 'bg-orange-100 text-orange-700'
+                  ? theme === 'dark'
+                    ? 'bg-purple-900 text-purple-300'
+                    : 'bg-purple-100 text-purple-700'
+                  : theme === 'dark'
+                    ? 'bg-orange-900 text-orange-300'
+                    : 'bg-orange-100 text-orange-700'
               }`}>
                 {providerInfo[provider].name}
               </span>
-              <span className="text-gray-500 text-sm">
+              <span className={`text-sm transition-colors duration-300 ${
+                theme === 'dark' ? 'text-gray-400' : 'text-gray-500'
+              }`}>
                 {new Date().toLocaleString('ar-EG')}
               </span>
             </div>
           </div>
 
           <div className="flex items-center space-x-3">
-            <div className="flex items-center space-x-1 bg-gray-200 rounded-lg p-1">
+            {/* Code Font Size Controls */}
+            <div className={`flex items-center space-x-2 rounded-lg p-3 transition-colors duration-300 border-2 ${
+              theme === 'dark' 
+                ? 'bg-gray-700 border-gray-600' 
+                : 'bg-gray-200 border-gray-300'
+            }`}>
+              <span className={`text-sm font-medium ${
+                theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
+              }`}>
+                خط الكود:
+              </span>
               <button
-                onClick={() => setCodeFontSize(Math.max(10, codeFontSize - 1))}
-                className="p-1 hover:bg-gray-300 rounded transition-colors"
+                onClick={() => {
+                  const newSize = Math.max(10, codeFontSize - 1);
+                  setCodeFontSize(newSize);
+                  console.log('Code font size decreased to:', newSize);
+                }}
+                className={`p-3 rounded-lg transition-colors ${
+                  theme === 'dark' 
+                    ? 'hover:bg-gray-600 text-gray-300' 
+                    : 'hover:bg-gray-300 text-gray-700'
+                }`}
                 title="تصغير خط الكود"
               >
-                <ZoomOut className="w-4 h-4" />
+                <ZoomOut className="w-5 h-5" />
               </button>
-              <span className="px-2 text-sm font-medium text-gray-700 min-w-[3rem] text-center">
+              <span className={`px-4 py-2 text-lg font-bold min-w-[5rem] text-center transition-colors duration-300 ${
+                theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
+              }`}>
                 {codeFontSize}px
               </span>
               <button
-                onClick={() => setCodeFontSize(Math.min(24, codeFontSize + 1))}
-                className="p-1 hover:bg-gray-300 rounded transition-colors"
+                onClick={() => {
+                  const newSize = Math.min(24, codeFontSize + 1);
+                  setCodeFontSize(newSize);
+                  console.log('Code font size increased to:', newSize);
+                }}
+                className={`p-3 rounded-lg transition-colors ${
+                  theme === 'dark' 
+                    ? 'hover:bg-gray-600 text-gray-300' 
+                    : 'hover:bg-gray-300 text-gray-700'
+                }`}
                 title="تكبير خط الكود"
               >
-                <ZoomIn className="w-4 h-4" />
+                <ZoomIn className="w-5 h-5" />
               </button>
               <button
-                onClick={() => setCodeFontSize(14)}
-                className="p-1 hover:bg-gray-300 rounded transition-colors"
+                onClick={() => {
+                  setCodeFontSize(14);
+                  console.log('Code font size reset to:', 14);
+                }}
+                className={`p-3 rounded-lg transition-colors ${
+                  theme === 'dark' 
+                    ? 'hover:bg-gray-600 text-gray-300' 
+                    : 'hover:bg-gray-300 text-gray-700'
+                }`}
                 title="إعادة تعيين خط الكود"
               >
-                <RotateCcw className="w-3 h-3" />
+                <RotateCcw className="w-4 h-4" />
               </button>
             </div>
             <button
               onClick={() => setShowTextControls(!showTextControls)}
               className={`p-2 rounded-lg transition-colors ${
                 showTextControls 
-                  ? 'text-blue-600 bg-blue-50' 
-                  : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+                  ? theme === 'dark'
+                    ? 'text-blue-400 bg-blue-900'
+                    : 'text-blue-600 bg-blue-50'
+                  : theme === 'dark'
+                    ? 'text-gray-400 hover:text-blue-400 hover:bg-blue-900'
+                    : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
               }`}
               title="إعدادات النص"
             >
@@ -187,28 +241,44 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
             </button>
             <button
               onClick={handleCopyForChatGPT}
-              className="p-2 text-gray-600 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+              className={`p-2 rounded-lg transition-colors ${
+                theme === 'dark'
+                  ? 'text-gray-400 hover:text-green-400 hover:bg-green-900'
+                  : 'text-gray-600 hover:text-green-600 hover:bg-green-50'
+              }`}
               title="نسخ للصق في ChatGPT"
             >
               <MessageSquare className="w-5 h-5" />
             </button>
             <button
               onClick={handleFullscreenResult}
-              className="p-2 text-gray-600 hover:text-purple-600 hover:bg-purple-50 rounded-lg transition-colors"
+              className={`p-2 rounded-lg transition-colors ${
+                theme === 'dark'
+                  ? 'text-gray-400 hover:text-purple-400 hover:bg-purple-900'
+                  : 'text-gray-600 hover:text-purple-600 hover:bg-purple-50'
+              }`}
               title="عرض بكامل الشاشة"
             >
               <Maximize2 className="w-5 h-5" />
             </button>
             <button
               onClick={handleCopyResult}
-              className="p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+              className={`p-2 rounded-lg transition-colors ${
+                theme === 'dark'
+                  ? 'text-gray-400 hover:text-blue-400 hover:bg-blue-900'
+                  : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+              }`}
               title="نسخ النتيجة"
             >
               <Copy className="w-5 h-5" />
             </button>
             <button
               onClick={handleDownloadResult}
-              className="p-2 text-gray-600 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+              className={`p-2 rounded-lg transition-colors ${
+                theme === 'dark'
+                  ? 'text-gray-400 hover:text-green-400 hover:bg-green-900'
+                  : 'text-gray-600 hover:text-green-600 hover:bg-green-50'
+              }`}
               title="تحميل كملف"
             >
               <Download className="w-5 h-5" />
@@ -232,10 +302,22 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
       </div>
 
       {/* Result Content */}
-      <div className="bg-white rounded-2xl shadow-lg border overflow-hidden">
-        <div className="border-b bg-gray-50 px-6 py-3 flex items-center space-x-2">
-          <FileText className="w-5 h-5 text-gray-600" />
-          <span className="text-gray-700 font-medium">المحتوى</span>
+      <div className={`rounded-2xl shadow-lg border overflow-hidden transition-colors duration-300 ${
+        theme === 'dark' 
+          ? 'bg-gray-800 border-gray-700' 
+          : 'bg-white border-gray-200'
+      }`}>
+        <div className={`border-b px-6 py-3 flex items-center space-x-2 transition-colors duration-300 ${
+          theme === 'dark' 
+            ? 'border-gray-700 bg-gray-700' 
+            : 'border-gray-200 bg-gray-50'
+        }`}>
+          <FileText className={`w-5 h-5 transition-colors duration-300 ${
+            theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
+          }`} />
+          <span className={`font-medium transition-colors duration-300 ${
+            theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
+          }`}>المحتوى</span>
         </div>
         
         <div className="p-6">
@@ -250,7 +332,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
-                code({ node, inline, className, children, ...props }: any) {
+                code({ inline, className, children, ...props }: any) {
                   const match = /language-(\w+)/.exec(className || '');
                   const codeContent = String(children).replace(/\n$/, '');
                   return !inline && match ? (
@@ -267,14 +349,30 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                         language={match[1]}
                         PreTag="div"
                         className="rounded-lg"
-                        customStyle={{ fontSize: `${codeFontSize}px` }}
+                        customStyle={{ 
+                          fontSize: `${codeFontSize}px !important`,
+                          lineHeight: '1.5',
+                          fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
+                          minHeight: '100px'
+                        }}
                         {...props}
                       >
                         {codeContent}
                       </SyntaxHighlighter>
                     </div>
                   ) : (
-                    <code className="bg-gray-100 px-2 py-1 rounded text-sm" {...props}>
+                    <code 
+                      className={`px-2 py-1 rounded transition-colors duration-300 ${
+                        theme === 'dark' 
+                          ? 'bg-gray-700 text-gray-300' 
+                          : 'bg-gray-100 text-gray-800'
+                      }`} 
+                      style={{ 
+                        fontSize: `${Math.max(10, codeFontSize - 2)}px !important`,
+                        fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace'
+                      }}
+                      {...props}
+                    >
                       {children}
                     </code>
                   );
@@ -301,14 +399,22 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                 ),
                 table: ({ children }: any) => (
                   <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-gray-200 border border-gray-200 rounded-lg">
+                    <table className={`min-w-full divide-y border rounded-lg transition-colors duration-300 ${
+                      theme === 'dark' 
+                        ? 'divide-gray-700 border-gray-700' 
+                        : 'divide-gray-200 border-gray-200'
+                    }`}>
                       {children}
                     </table>
                   </div>
                 ),
                 th: ({ children }: any) => (
                   <th 
-                    className="px-6 py-3 bg-gray-50 text-right font-medium text-gray-500 uppercase tracking-wider border-b"
+                    className={`px-6 py-3 text-right font-medium uppercase tracking-wider border-b transition-colors duration-300 ${
+                      theme === 'dark' 
+                        ? 'bg-gray-700 text-gray-300 border-gray-600' 
+                        : 'bg-gray-50 text-gray-500 border-gray-200'
+                    }`}
                     style={{ fontSize: `${fontSize - 2}px`, fontFamily: 'Cairo, Tajawal, sans-serif' }}
                   >
                     {children}
@@ -316,7 +422,11 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                 ),
                 td: ({ children }: any) => (
                   <td 
-                    className="px-6 py-4 whitespace-nowrap text-gray-900 border-b"
+                    className={`px-6 py-4 whitespace-nowrap border-b transition-colors duration-300 ${
+                      theme === 'dark' 
+                        ? 'text-gray-300 border-gray-600' 
+                        : 'text-gray-900 border-gray-200'
+                    }`}
                     style={{ fontSize: `${fontSize}px`, fontFamily: 'Cairo, Tajawal, sans-serif' }}
                   >
                     {children}
@@ -346,6 +456,9 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
         isOpen={isFullscreen}
         onClose={() => setIsFullscreen(false)}
         title={fullscreenContent?.type === 'result' ? 'عرض النتيجة بكامل الشاشة' : 'عرض الكود بكامل الشاشة'}
+        showCodeFontControls={true}
+        codeFontSize={codeFontSize}
+        onCodeFontSizeChange={setCodeFontSize}
       >
         {fullscreenContent?.type === 'result' ? (
           <div 
@@ -359,7 +472,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
-                code({ node, inline, className, children, ...props }: any) {
+                code({ inline, className, children, ...props }: any) {
                   const match = /language-(\w+)/.exec(className || '');
                   return !inline && match ? (
                     <SyntaxHighlighter
@@ -367,13 +480,29 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                       language={match[1]}
                       PreTag="div"
                       className="rounded-lg"
-                      customStyle={{ fontSize: `${codeFontSize + 2}px` }}
+                      customStyle={{ 
+                        fontSize: `${codeFontSize + 2}px !important`,
+                        lineHeight: '1.5',
+                        fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
+                        minHeight: '100px'
+                      }}
                       {...props}
                     >
                       {String(children).replace(/\n$/, '')}
                     </SyntaxHighlighter>
                   ) : (
-                    <code className="bg-gray-100 px-2 py-1 rounded text-sm" {...props}>
+                    <code 
+                      className={`px-2 py-1 rounded transition-colors duration-300 ${
+                        theme === 'dark' 
+                          ? 'bg-gray-700 text-gray-300' 
+                          : 'bg-gray-100 text-gray-800'
+                      }`} 
+                      style={{ 
+                        fontSize: `${Math.max(10, codeFontSize)}px !important`,
+                        fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace'
+                      }}
+                      {...props}
+                    >
                       {children}
                     </code>
                   );
@@ -409,7 +538,13 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
             language="javascript"
             PreTag="div"
             className="rounded-lg h-full"
-            customStyle={{ height: '100%', margin: 0, fontSize: `${codeFontSize + 4}px` }}
+            customStyle={{ 
+              height: '100%', 
+              margin: 0, 
+              fontSize: `${codeFontSize + 4}px !important`,
+              lineHeight: '1.5',
+              fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace'
+            }}
           >
             {fullscreenContent?.content || ''}
           </SyntaxHighlighter>

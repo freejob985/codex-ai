@@ -1,5 +1,6 @@
 import React from 'react';
 import { Type, Minus, Plus, AlignLeft } from 'lucide-react';
+import { useTheme } from './ThemeProvider';
 
 interface TextControlsProps {
   fontSize: number;
@@ -18,23 +19,41 @@ export const TextControls: React.FC<TextControlsProps> = ({
   onHeadingSizeChange,
   onLineHeightChange
 }) => {
+  const { theme } = useTheme();
+  
   return (
-    <div className="bg-white rounded-lg border p-4 space-y-4">
+    <div className={`rounded-lg border p-4 space-y-4 transition-colors duration-300 ${
+      theme === 'dark' 
+        ? 'bg-gray-800 border-gray-700' 
+        : 'bg-white border-gray-200'
+    }`}>
       <div className="flex items-center space-x-2 mb-3">
-        <Type className="w-5 h-5 text-gray-600" />
-        <h3 className="font-semibold text-gray-800">إعدادات النص</h3>
+        <Type className={`w-5 h-5 transition-colors duration-300 ${
+          theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
+        }`} />
+        <h3 className={`font-semibold transition-colors duration-300 ${
+          theme === 'dark' ? 'text-gray-200' : 'text-gray-800'
+        }`}>إعدادات النص</h3>
       </div>
 
       {/* Font Size Control */}
       <div className="space-y-2">
-        <label className="text-sm font-medium text-gray-700 flex items-center justify-between">
+        <label className={`text-sm font-medium flex items-center justify-between transition-colors duration-300 ${
+          theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
+        }`}>
           <span>حجم خط الفقرات</span>
-          <span className="text-blue-600">{fontSize}px</span>
+          <span className={`transition-colors duration-300 ${
+            theme === 'dark' ? 'text-blue-400' : 'text-blue-600'
+          }`}>{fontSize}px</span>
         </label>
         <div className="flex items-center space-x-3">
           <button
             onClick={() => onFontSizeChange(Math.max(12, fontSize - 1))}
-            className="p-1 hover:bg-gray-100 rounded"
+            className={`p-1 rounded transition-colors duration-300 ${
+              theme === 'dark' 
+                ? 'hover:bg-gray-700 text-gray-300' 
+                : 'hover:bg-gray-100 text-gray-700'
+            }`}
           >
             <Minus className="w-4 h-4" />
           </button>
@@ -48,7 +67,11 @@ export const TextControls: React.FC<TextControlsProps> = ({
           />
           <button
             onClick={() => onFontSizeChange(Math.min(24, fontSize + 1))}
-            className="p-1 hover:bg-gray-100 rounded"
+            className={`p-1 rounded transition-colors duration-300 ${
+              theme === 'dark' 
+                ? 'hover:bg-gray-700 text-gray-300' 
+                : 'hover:bg-gray-100 text-gray-700'
+            }`}
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -57,14 +80,22 @@ export const TextControls: React.FC<TextControlsProps> = ({
 
       {/* Heading Size Control */}
       <div className="space-y-2">
-        <label className="text-sm font-medium text-gray-700 flex items-center justify-between">
+        <label className={`text-sm font-medium flex items-center justify-between transition-colors duration-300 ${
+          theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
+        }`}>
           <span>حجم خط العناوين</span>
-          <span className="text-green-600">{headingSize}px</span>
+          <span className={`transition-colors duration-300 ${
+            theme === 'dark' ? 'text-green-400' : 'text-green-600'
+          }`}>{headingSize}px</span>
         </label>
         <div className="flex items-center space-x-3">
           <button
             onClick={() => onHeadingSizeChange(Math.max(16, headingSize - 1))}
-            className="p-1 hover:bg-gray-100 rounded"
+            className={`p-1 rounded transition-colors duration-300 ${
+              theme === 'dark' 
+                ? 'hover:bg-gray-700 text-gray-300' 
+                : 'hover:bg-gray-100 text-gray-700'
+            }`}
           >
             <Minus className="w-4 h-4" />
           </button>
@@ -78,7 +109,11 @@ export const TextControls: React.FC<TextControlsProps> = ({
           />
           <button
             onClick={() => onHeadingSizeChange(Math.min(32, headingSize + 1))}
-            className="p-1 hover:bg-gray-100 rounded"
+            className={`p-1 rounded transition-colors duration-300 ${
+              theme === 'dark' 
+                ? 'hover:bg-gray-700 text-gray-300' 
+                : 'hover:bg-gray-100 text-gray-700'
+            }`}
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -87,14 +122,22 @@ export const TextControls: React.FC<TextControlsProps> = ({
 
       {/* Line Height Control */}
       <div className="space-y-2">
-        <label className="text-sm font-medium text-gray-700 flex items-center justify-between">
+        <label className={`text-sm font-medium flex items-center justify-between transition-colors duration-300 ${
+          theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
+        }`}>
           <span>تباعد الأسطر</span>
-          <span className="text-purple-600">{lineHeight}</span>
+          <span className={`transition-colors duration-300 ${
+            theme === 'dark' ? 'text-purple-400' : 'text-purple-600'
+          }`}>{lineHeight}</span>
         </label>
         <div className="flex items-center space-x-3">
           <button
             onClick={() => onLineHeightChange(Math.max(1.2, lineHeight - 0.1))}
-            className="p-1 hover:bg-gray-100 rounded"
+            className={`p-1 rounded transition-colors duration-300 ${
+              theme === 'dark' 
+                ? 'hover:bg-gray-700 text-gray-300' 
+                : 'hover:bg-gray-100 text-gray-700'
+            }`}
           >
             <Minus className="w-4 h-4" />
           </button>
@@ -109,7 +152,11 @@ export const TextControls: React.FC<TextControlsProps> = ({
           />
           <button
             onClick={() => onLineHeightChange(Math.min(2.5, lineHeight + 0.1))}
-            className="p-1 hover:bg-gray-100 rounded"
+            className={`p-1 rounded transition-colors duration-300 ${
+              theme === 'dark' 
+                ? 'hover:bg-gray-700 text-gray-300' 
+                : 'hover:bg-gray-100 text-gray-700'
+            }`}
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -123,7 +170,11 @@ export const TextControls: React.FC<TextControlsProps> = ({
           onHeadingSizeChange(20);
           onLineHeightChange(1.6);
         }}
-        className="w-full py-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm font-medium text-gray-700 transition-colors"
+        className={`w-full py-2 px-4 rounded-lg text-sm font-medium transition-colors duration-300 ${
+          theme === 'dark' 
+            ? 'bg-gray-700 hover:bg-gray-600 text-gray-300' 
+            : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+        }`}
       >
         إعادة تعيين
       </button>

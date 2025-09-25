@@ -20,8 +20,12 @@ export const CodeFontControls: React.FC<CodeFontControlsProps> = ({
       theme === 'dark' ? 'bg-gray-700' : 'bg-gray-200'
     } ${className}`}>
       <button
-        onClick={() => onFontSizeChange(Math.max(10, fontSize - 1))}
-        className={`p-1 rounded transition-colors ${
+        onClick={() => {
+          const newSize = Math.max(10, fontSize - 1);
+          onFontSizeChange(newSize);
+          console.log('Code font size decreased to:', newSize);
+        }}
+        className={`p-2 rounded-lg transition-colors ${
           theme === 'dark' 
             ? 'hover:bg-gray-600 text-gray-300' 
             : 'hover:bg-gray-300 text-gray-700'
@@ -38,8 +42,12 @@ export const CodeFontControls: React.FC<CodeFontControlsProps> = ({
       </span>
       
       <button
-        onClick={() => onFontSizeChange(Math.min(24, fontSize + 1))}
-        className={`p-1 rounded transition-colors ${
+        onClick={() => {
+          const newSize = Math.min(24, fontSize + 1);
+          onFontSizeChange(newSize);
+          console.log('Code font size increased to:', newSize);
+        }}
+        className={`p-2 rounded-lg transition-colors ${
           theme === 'dark' 
             ? 'hover:bg-gray-600 text-gray-300' 
             : 'hover:bg-gray-300 text-gray-700'
@@ -50,8 +58,11 @@ export const CodeFontControls: React.FC<CodeFontControlsProps> = ({
       </button>
       
       <button
-        onClick={() => onFontSizeChange(14)}
-        className={`p-1 rounded transition-colors ${
+        onClick={() => {
+          onFontSizeChange(14);
+          console.log('Code font size reset to:', 14);
+        }}
+        className={`p-2 rounded-lg transition-colors ${
           theme === 'dark' 
             ? 'hover:bg-gray-600 text-gray-300' 
             : 'hover:bg-gray-300 text-gray-700'
