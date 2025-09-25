@@ -4,10 +4,12 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { Copy, Download, FileText, Maximize2, Settings, MessageSquare, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
+import { Copy, Download, FileText, Maximize2, Settings, MessageSquare, ZoomIn, ZoomOut, RotateCcw, Bot } from 'lucide-react';
 import Swal from 'sweetalert2';
 import { TextControls } from './TextControls';
 import { FullscreenModal } from './FullscreenModal';
+import { CodeChat } from './CodeChat';
+import { CodeComparison } from './CodeComparison';
 import { ANALYSIS_PROMPT, COMPARISON_PROMPT } from '../constants/prompts';
 import { useTheme } from './ThemeProvider';
 
@@ -68,6 +70,8 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
   }, [codeFontSize]);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fullscreenContent, setFullscreenContent] = useState<{ type: 'result' | 'code', content: string } | null>(null);
+  const [showChat, setShowChat] = useState(false);
+  const [chatCode, setChatCode] = useState('');
 
   const handleCopyResult = () => {
     navigator.clipboard.writeText(result).then(() => {
@@ -113,6 +117,11 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
   const handleFullscreenCode = (code: string) => {
     setFullscreenContent({ type: 'code', content: code });
     setIsFullscreen(true);
+  };
+
+  const handleChatWithCode = (code: string) => {
+    setChatCode(code);
+    setShowChat(true);
   };
 
   const handleCopyForChatGPT = () => {
@@ -268,6 +277,17 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
               <Settings className="w-5 h-5" />
             </button>
             <button
+              onClick={() => handleChatWithCode(codes.join('\n\n--- الكود التالي ---\n\n'))}
+              className={`p-2 rounded-lg transition-colors ${
+                theme === 'dark'
+                  ? 'text-gray-400 hover:text-blue-400 hover:bg-blue-900'
+                  : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+              }`}
+              title="شات مع الكود"
+            >
+              <Bot className="w-5 h-5" />
+            </button>
+            <button
               onClick={handleCopyForChatGPT}
               className={`p-2 rounded-lg transition-colors ${
                 theme === 'dark'
@@ -329,6 +349,15 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
         )}
       </div>
 
+      {/* Code Comparison for Compare Mode */}
+      {mode === 'compare' && codes.length >= 2 && (
+        <CodeComparison 
+          code1={codes[0]} 
+          code2={codes[1]} 
+          codeFontSize={codeFontSize}
+        />
+      )}
+
       {/* Result Content */}
       <div className={`rounded-2xl shadow-lg border overflow-hidden transition-colors duration-300 ${
         theme === 'dark' 
@@ -349,6 +378,20 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
         </div>
         
         <div className="p-6">
+          <style>
+            {`
+              .syntax-highlighter pre,
+              .syntax-highlighter code,
+              .syntax-highlighter pre[class*="language-"],
+              .syntax-highlighter code[class*="language-"] {
+                font-size: ${codeFontSize}px !important;
+                line-height: 1.5 !important;
+              }
+              .syntax-highlighter .token {
+                font-size: ${codeFontSize}px !important;
+              }
+            `}
+          </style>
           <div 
             className="prose prose-lg max-w-none"
             style={{
@@ -365,29 +408,40 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                   const codeContent = String(children).replace(/\n$/, '');
                   return !inline && match ? (
                     <div className="relative group">
-                      <button
-                        onClick={() => handleFullscreenCode(codeContent)}
-                        className="absolute top-2 left-2 p-1 bg-gray-800 hover:bg-gray-700 text-white rounded opacity-0 group-hover:opacity-100 transition-opacity z-10"
-                        title="عرض بكامل الشاشة"
-                      >
-                        <Maximize2 className="w-4 h-4" />
-                      </button>
-                      <SyntaxHighlighter
-                        style={vscDarkPlus}
-                        language={match[1]}
-                        PreTag="div"
-                        className="rounded-lg syntax-highlighter"
-                        customStyle={{ 
-                          fontSize: `${codeFontSize}px !important`,
-                          lineHeight: '1.5',
-                          fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
-                          minHeight: '100px',
-                          padding: '1rem'
-                        }}
-                        {...props}
-                      >
-                        {codeContent}
-                      </SyntaxHighlighter>
+                      <div className="absolute top-2 left-2 flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                        <button
+                          onClick={() => handleFullscreenCode(codeContent)}
+                          className="p-1 bg-gray-800 hover:bg-gray-700 text-white rounded"
+                          title="عرض بكامل الشاشة"
+                        >
+                          <Maximize2 className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => handleChatWithCode(codeContent)}
+                          className="p-1 bg-blue-600 hover:bg-blue-700 text-white rounded"
+                          title="شات مع الكود"
+                        >
+                          <Bot className="w-4 h-4" />
+                        </button>
+                      </div>
+                      <div style={{ fontSize: `${codeFontSize}px` }}>
+                        <SyntaxHighlighter
+                          style={vscDarkPlus}
+                          language={match[1]}
+                          PreTag="div"
+                          className="rounded-lg syntax-highlighter"
+                          customStyle={{ 
+                            fontSize: `${codeFontSize}px`,
+                            lineHeight: '1.5',
+                            fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
+                            minHeight: '100px',
+                            padding: '1rem'
+                          }}
+                          {...props}
+                        >
+                          {codeContent}
+                        </SyntaxHighlighter>
+                      </div>
                     </div>
                   ) : (
                     <code 
@@ -397,7 +451,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                           : 'bg-gray-100 text-gray-800'
                       }`} 
                       style={{ 
-                        fontSize: `${Math.max(10, codeFontSize - 2)}px !important`,
+                        fontSize: `${codeFontSize}px`,
                         fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace'
                       }}
                       {...props}
@@ -480,6 +534,14 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
         </button>
       </div>
 
+      {/* Code Chat */}
+      <CodeChat
+        isOpen={showChat}
+        onClose={() => setShowChat(false)}
+        code={chatCode}
+        provider={provider}
+      />
+
       {/* Fullscreen Modal */}
       <FullscreenModal
         isOpen={isFullscreen}
@@ -504,22 +566,24 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                 code({ inline, className, children, ...props }: any) {
                   const match = /language-(\w+)/.exec(className || '');
                   return !inline && match ? (
-                    <SyntaxHighlighter
-                      style={vscDarkPlus}
-                      language={match[1]}
-                      PreTag="div"
-                      className="rounded-lg syntax-highlighter"
-                      customStyle={{ 
-                        fontSize: `${codeFontSize + 2}px !important`,
-                        lineHeight: '1.5',
-                        fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
-                        minHeight: '100px',
-                        padding: '1rem'
-                      }}
-                      {...props}
-                    >
-                      {String(children).replace(/\n$/, '')}
-                    </SyntaxHighlighter>
+                    <div style={{ fontSize: `${codeFontSize + 2}px` }}>
+                      <SyntaxHighlighter
+                        style={vscDarkPlus}
+                        language={match[1]}
+                        PreTag="div"
+                        className="rounded-lg syntax-highlighter"
+                        customStyle={{ 
+                          fontSize: `${codeFontSize + 2}px`,
+                          lineHeight: '1.5',
+                          fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
+                          minHeight: '100px',
+                          padding: '1rem'
+                        }}
+                        {...props}
+                      >
+                        {String(children).replace(/\n$/, '')}
+                      </SyntaxHighlighter>
+                    </div>
                   ) : (
                     <code 
                       className={`px-2 py-1 rounded transition-colors duration-300 ${
@@ -528,7 +592,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
                           : 'bg-gray-100 text-gray-800'
                       }`} 
                       style={{ 
-                        fontSize: `${Math.max(10, codeFontSize)}px !important`,
+                        fontSize: `${codeFontSize + 2}px`,
                         fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace'
                       }}
                       {...props}
@@ -563,22 +627,24 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
             </ReactMarkdown>
           </div>
         ) : (
-          <SyntaxHighlighter
-            style={vscDarkPlus}
-            language="javascript"
-            PreTag="div"
-            className="rounded-lg h-full syntax-highlighter"
-            customStyle={{ 
-              height: '100%', 
-              margin: 0, 
-              fontSize: `${codeFontSize + 4}px !important`,
-              lineHeight: '1.5',
-              fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
-              padding: '1rem'
-            }}
-          >
-            {fullscreenContent?.content || ''}
-          </SyntaxHighlighter>
+          <div style={{ fontSize: `${codeFontSize + 4}px`, height: '100%' }}>
+            <SyntaxHighlighter
+              style={vscDarkPlus}
+              language="javascript"
+              PreTag="div"
+              className="rounded-lg h-full syntax-highlighter"
+              customStyle={{ 
+                height: '100%', 
+                margin: 0, 
+                fontSize: `${codeFontSize + 4}px`,
+                lineHeight: '1.5',
+                fontFamily: 'Monaco, Menlo, "Ubuntu Mono", monospace',
+                padding: '1rem'
+              }}
+            >
+              {fullscreenContent?.content || ''}
+            </SyntaxHighlighter>
+          </div>
         )}
       </FullscreenModal>
     </div>

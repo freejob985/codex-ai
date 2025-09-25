@@ -15,6 +15,7 @@ import { ANALYSIS_PROMPT, COMPARISON_PROMPT } from './constants/prompts';
 import Swal from 'sweetalert2';
 import { useEffect } from 'react';
 import { ContextMenu, useContextMenu } from './components/ContextMenu';
+import './styles/syntax-highlighter.css';
 
 function App() {
   const { theme } = useTheme();

@@ -1,0 +1,45 @@
+/* Force font size for all syntax highlighter elements */
+.syntax-highlighter pre,
+.syntax-highlighter code,
+.syntax-highlighter pre[class*="language-"],
+.syntax-highlighter code[class*="language-"],
+.syntax-highlighter .token,
+.syntax-highlighter span {
+  font-size: inherit !important;
+  line-height: 1.5 !important;
+}
+
+.code1-highlighter pre,
+.code1-highlighter code,
+.code1-highlighter pre[class*="language-"],
+.code1-highlighter code[class*="language-"],
+.code1-highlighter .token,
+.code1-highlighter span {
+  font-size: inherit !important;
+  line-height: 1.5 !important;
+}
+
+.code2-highlighter pre,
+.code2-highlighter code,
+.code2-highlighter pre[class*="language-"],
+.code2-highlighter code[class*="language-"],
+.code2-highlighter .token,
+.code2-highlighter span {
+  font-size: inherit !important;
+  line-height: 1.5 !important;
+}
+
+/* Ensure line numbers also inherit font size */
+.syntax-highlighter .linenumber,
+.code1-highlighter .linenumber,
+.code2-highlighter .linenumber {
+  font-size: inherit !important;
+}
+
+/* CodeMirror font size */
+.code-mirror-editor .cm-editor,
+.code-mirror-editor .cm-content,
+.code-mirror-editor .cm-line {
+  font-size: inherit !important;
+  line-height: 1.5 !important;
+}
